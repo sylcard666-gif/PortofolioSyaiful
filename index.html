@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freya Jayawardhana</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #050816;
+        overflow-x: hidden;
+        color: white;
+      }
+
+      .hero {
+        width: 100%;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+        background: #000;
+      }
+
+      /* BACKGROUND */
+
+      .hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* OVERLAY */
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.2),
+          rgba(0, 0, 0, 0.5),
+          rgba(0, 0, 0, 0.7)
+        );
+      }
+
+      /* NAVBAR */
+
+      .navbar {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 500px;
+        max-width: 90%;
+        height: 60px;
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+
+        z-index: 10;
+      }
+
+      .navbar a {
+        text-decoration: none;
+        color: white;
+        font-size: 15px;
+        opacity: 0.8;
+        transition: 0.3s;
+      }
+
+      .navbar a:hover {
+        opacity: 1;
+      }
+
+      /* TITLE */
+
+      .hero-title {
+        position: absolute;
+        left: 50px;
+        bottom: 80px;
+        z-index: 10;
+        display: flex;
+      }
+
+      .hero-title span {
+        font-size: 170px;
+        font-weight: 700;
+        line-height: 1;
+        color: white;
+
+        opacity: 0;
+        transform: translateY(120px);
+
+        animation: showLetter 0.8s forwards;
+      }
+
+      .hero-title span:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+
+      .hero-title span:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+
+      .hero-title span:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+
+      .hero-title span:nth-child(4) {
+        animation-delay: 0.8s;
+      }
+
+      .hero-title span:nth-child(5) {
+        animation-delay: 1s;
+      }
+
+      @keyframes showLetter {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .sub {
+        position: absolute;
+        left: 55px;
+        bottom: 45px;
+        z-index: 10;
+        font-size: 20px;
+        opacity: 0.85;
+      }
+
+      /* ================================= */
+      /* GALLERY */
+      /* ================================= */
+
+      .gallery {
+        width: 100%;
+        min-height: 100vh;
+
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+          url("bg2.jpg");
+
+        background-size: cover;
+        background-position: center;
+
+        overflow: hidden;
+
+        padding-top: 90px;
+        padding-bottom: 80px;
+      }
+
+      /* INFO BOX */
+
+      .info-box {
+        width: 520px;
+        max-width: 90%;
+
+        margin-left: 60px;
+        margin-bottom: 50px;
+
+        background: rgba(0, 0, 0, 0.35);
+
+        border: 1px solid rgba(255, 255, 255, 0.15);
+
+        backdrop-filter: blur(10px);
+
+        border-radius: 25px;
+
+        padding: 30px;
+
+        animation: fadeIn 1s forwards;
+      }
+
+      .info-box h1 {
+        font-size: 58px;
+        margin-bottom: 15px;
+      }
+
+      .info-box p {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #ddd;
+      }
+
+      /* FOTO */
+
+      .wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .row {
+        display: flex;
+        gap: 20px;
+        width: max-content;
+      }
+
+      .top {
+        animation: moveRight 20s linear infinite;
+      }
+
+      .bottom {
+        animation: moveLeft 20s linear infinite;
+      }
+
+      @keyframes moveRight {
+        from {
+          transform: translateX(-15%);
+        }
+
+        to {
+          transform: translateX(0%);
+        }
+      }
+
+      @keyframes moveLeft {
+        from {
+          transform: translateX(0%);
+        }
+
+        to {
+          transform: translateX(-15%);
+        }
+      }
+
+      /* CARD */
+
+      .card {
+        width: 250px;
+        height: 330px;
+
+        border-radius: 20px;
+
+        overflow: hidden;
+
+        flex-shrink: 0;
+
+        opacity: 0;
+
+        transform: translateY(40px);
+
+        animation: photoShow 1s forwards;
+
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      .card:nth-child(1) {
+        animation-delay: 0.3s;
+      }
+      .card:nth-child(2) {
+        animation-delay: 0.6s;
+      }
+      .card:nth-child(3) {
+        animation-delay: 0.9s;
+      }
+      .card:nth-child(4) {
+        animation-delay: 1.2s;
+      }
+      .card:nth-child(5) {
+        animation-delay: 1.5s;
+      }
+      .card:nth-child(6) {
+        animation-delay: 1.8s;
+      }
+
+      @keyframes photoShow {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.4s;
+      }
+
+      .card:hover img {
+        transform: scale(1.08);
+      }
+
+      /* ================================= */
+      /* MOBILE RESPONSIVE */
+      /* ================================= */
+
+      @media (max-width: 900px) {
+        .hero-title {
+          left: 25px;
+          bottom: 90px;
+        }
+
+        .hero-title span {
+          font-size: 95px;
+        }
+
+        .sub {
+          left: 30px;
+          bottom: 60px;
+          font-size: 15px;
+        }
+
+        .navbar {
+          height: 55px;
+          gap: 18px;
+          padding: 0 15px;
+        }
+
+        .navbar a {
+          font-size: 13px;
+        }
+
+        .info-box {
+          margin: auto;
+          margin-bottom: 40px;
+          padding: 25px;
+        }
+
+        .info-box h1 {
+          font-size: 42px;
+        }
+
+        .info-box p {
+          font-size: 14px;
+        }
+
+        .card {
+          width: 170px;
+          height: 240px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .hero-title {
+          left: 20px;
+          bottom: 110px;
+        }
+
+        .hero-title span {
+          font-size: 72px;
+        }
+
+        .sub {
+          left: 22px;
+          bottom: 80px;
+          font-size: 13px;
+        }
+
+        .navbar {
+          width: 92%;
+          gap: 12px;
+          height: 50px;
+        }
+
+        .navbar a {
+          font-size: 11px;
+        }
+
+        .info-box {
+          width: 92%;
+          padding: 20px;
+        }
+
+        .info-box h1 {
+          font-size: 34px;
+        }
+
+        .info-box p {
+          font-size: 13px;
+          line-height: 1.7;
+        }
+
+        .wrapper {
+          gap: 18px;
+        }
+
+        .row {
+          gap: 12px;
+        }
+
+        .card {
+          width: 140px;
+          height: 190px;
+          border-radius: 15px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================================= -->
+    <!-- HERO -->
+    <!-- ================================= -->
+
+    <section class="hero">
+      <!-- BACKGROUND -->
+
+      <img src="bg1.jpg" />
+
+      <div class="overlay"></div>
+
+      <!-- NAVBAR -->
+
+      <div class="navbar">
+        <a href="#">Freya</a>
+        <a href="#">Jayawardhana</a>
+        <a href="#">Gallery</a>
+        <a href="#">Photo</a>
+      </div>
+
+      <!-- TITLE -->
+
+      <div class="hero-title">
+        <span>F</span>
+        <span>r</span>
+        <span>e</span>
+        <span>y</span>
+        <span>a</span>
+      </div>
+
+      <div class="sub">My Kisah</div>
+    </section>
+
+    <!-- ================================= -->
+    <!-- GALLERY -->
+    <!-- ================================= -->
+
+    <section class="gallery">
+      <!-- INFO -->
+
+      <div class="info-box">
+        <h1>Freya</h1>
+
+        <p>
+          Freya Jayawardana atau Freya JKT48 adalah member generasi 7 JKT48 yang
+          lahir pada 13 Februari 2006 dan dikenal karena visual, sifat ceria,
+          serta kepribadiannya yang lucu dan mudah berinteraksi dengan fans. Ia
+          bergabung sejak 2018 dan kini dipercaya menjadi kapten JKT48. Freya
+          juga populer di media sosial, memiliki banyak penggemar loyal, serta
+          aktif di dunia hiburan seperti idol dan akting. dan ia adalah my
+          kisah.
+        </p>
+      </div>
+
+      <!-- FOTO -->
+
+      <div class="wrapper">
+        <!-- ATAS -->
+
+        <div class="row top">
+          <div class="card">
+            <img src="foto1.jpg" />
+          </div>
+
+          <div class="card">
+            <img src="foto2.jpg" />
+          </div>
+
+          <div class="card">
+            <img src="foto3.jpg" />
+          </div>
+
+          <div class="card">
+            <img src="foto4.jpg" />
+          </div>
+
+          <div class="card">
+            <img src="foto5.jpg" />
+          </div>
+
+          <div class="card">
+            <img src="foto6.jpg" />
+          </div>
+        </div>
+
+        <!-- BAWAH -->
+
+        <div class="row bottom">
+          <div class="card">
+            <img src="foto7.jpg" />
+          </div>
+
+          <div class="card">
+            <img src="foto8.jpg" />
+          </div>
+
+          <div class="card">
+            <img src="foto9.jpg" />
+          </div>
+
+          <div class="card">
+            <img src="foto10.jpg" />
+          </div>
+
+          <div class="card">
+            <img src="foto11.jpg" />
+          </div>
+
+          <div class="card">
+            <img src="foto12.jpg" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
